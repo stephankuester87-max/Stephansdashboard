@@ -1,10 +1,10 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'de.homescreen.dashboard'
+    namespace 'de.routinecheck.app'
     compileSdk 35
     defaultConfig {
-        applicationId 'de.homescreen.dashboard'
-        minSdk 34
+        applicationId 'de.routinecheck.app'
+        minSdk 26
         targetSdk 35
         versionCode 1
         versionName '1.0'

@@ -1,15 +1,13 @@
 <resources>
-    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:fontFamily">sans</item>
-        <item name="android:windowBackground">#080F17</item>
-        <item name="android:colorAccent">#32E8F7</item>
-        <item name="android:statusBarColor">#080F17</item>
-        <item name="android:navigationBarColor">#080F17</item>
-        <item name="android:windowLightStatusBar">false</item>
-    </style>
-    <style name="RouteTheme" parent="android:style/Theme.Material.NoActionBar">
-        <item name="android:windowIsTranslucent">true</item>
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowNoTitle">true</item>
-    </style>
+  <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+    <item name="android:fontFamily">sans</item>
+    <item name="android:windowBackground">#0B121C</item>
+    <item name="android:colorAccent">#47E8CC</item>
+    <item name="android:statusBarColor">#0B121C</item>
+    <item name="android:navigationBarColor">#0B121C</item>
+    <item name="android:windowLightStatusBar">false</item>
+    <item name="android:windowLightNavigationBar">false</item>
+    <item name="android:colorPrimary">#101D2A</item>
+    <item name="android:colorPrimaryDark">#0B121C</item>
+  </style>
 </resources>
