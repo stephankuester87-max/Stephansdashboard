@@ -12,8 +12,10 @@ final class TrackerStore {
     static final String[] SHORT_DAYS={"Mo","Di","Mi","Do","Fr","Sa","So"};
     static final String[] LONG_DAYS={"Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"};
     private final SharedPreferences prefs;
+    private final Context context;
     private JSONObject root;
     TrackerStore(Context context) {
+        this.context=context.getApplicationContext();
         prefs=context.getSharedPreferences("routine_records_v1",Context.MODE_PRIVATE);
         String stored=prefs.getString("records","");
         try {
@@ -104,5 +106,6 @@ final class TrackerStore {
     private void save(){
         // commit keeps every tap durable, even if the app immediately closes.
         if(!prefs.edit().putString("records",root.toString()).commit())throw new IllegalStateException("Speichern fehlgeschlagen.");
+        try{RoutineWidget.refresh(context);}catch(RuntimeException ignored){/* data is already saved */}
     }
 }

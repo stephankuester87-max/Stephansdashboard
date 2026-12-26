@@ -42,9 +42,14 @@ public class MainActivity extends Activity {
     }
     @Override protected void onResume(){
         super.onResume();
-        if(store!=null&&!lastToday.equals(LocalDate.now())){
-            if(selected.equals(lastToday))selected=LocalDate.now();
-            lastToday=LocalDate.now();show(false);
+        if(store!=null){
+            try{store=new TrackerStore(this);}catch(Exception e){return;}
+            if(!lastToday.equals(LocalDate.now())){
+                if(selected.equals(lastToday))selected=LocalDate.now();
+                lastToday=LocalDate.now();
+            }
+            show(true);
+            RoutineWidget.refresh(this);
         }
     }
     private int dp(float v){return Math.round(v*getResources().getDisplayMetrics().density);}

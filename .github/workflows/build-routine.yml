@@ -29,16 +29,18 @@ jobs:
           test -f "$ANDROID_HOME/platforms/android-35/android.jar"
           test -x "$ANDROID_HOME/build-tools/35.0.0/apksigner"
       - name: APK kompilieren
-        run: gradle :app:assembleDebug --stacktrace
-      - name: APK-Signatur validieren
-        run: |
-          "${ANDROID_HOME}/build-tools/35.0.0/apksigner" verify --verbose app/build/outputs/apk/debug/app-debug.apk
-          cp app/build/outputs/apk/debug/app-debug.apk RoutineCheck.apk
+        run: gradle :app:assembleRelease --stacktrace
       - name: Android Lint
-        run: gradle :app:lintDebug --stacktrace
+        run: gradle :app:lintRelease --stacktrace
+      - name: Build-Dateien vorbereiten
+        run: |
+          cp app/build/outputs/apk/release/app-release-unsigned.apk RoutineCheck-unsigned.apk
+          cp "${ANDROID_HOME}/build-tools/35.0.0/lib/apksigner.jar" apksigner.jar
       - name: APK bereitstellen
         uses: actions/upload-artifact@v4
         with:
-          name: RoutineCheck-APK
-          path: RoutineCheck.apk
+          name: RoutineCheck-unsigned-Build
+          path: |
+            RoutineCheck-unsigned.apk
+            apksigner.jar
           if-no-files-found: error

@@ -1,3 +1,4 @@
 <resources>
-  <string name="app_name">Routine-Check</string>
+  <string name="app_name">Routine-Check 2</string>
+    <string name="widget_description">Heutige Einträge direkt auf dem Startbildschirm abhaken.</string>
 </resources>
